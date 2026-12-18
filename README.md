@@ -1,47 +1,44 @@
 # Omnisend for Paid Memberships Pro Add-On
 
-Automatically syncs Paid Memberships Pro contacts, new subscribers, and their membership levels to Omnisend.
+WordPress add-on plugin that syncs Paid Memberships Pro contacts, new subscribers, and membership levels to [Omnisend](https://www.omnisend.com/) for email and SMS marketing.
 
-Requires [Paid Memberships Pro](https://wordpress.org/plugins/paid-memberships-pro/) and the [Omnisend](https://wordpress.org/plugins/omnisend/) plugin.
+WordPress.org plugin: https://wordpress.org/plugins/omnisend-for-paid-memberships-pro-add-on/
 
-WordPress plugin: https://wordpress.org/plugins/omnisend-for-paid-memberships-pro-add-on/
+## Requirements
 
-## PHP Linting
+- WordPress 4.7 or later
+- PHP 7.4 or later
+- [Paid Memberships Pro](https://wordpress.org/plugins/paid-memberships-pro/)
+- [Omnisend](https://wordpress.org/plugins/omnisend/) plugin (installed, active, and connected)
 
-WordPress.org team mandates our plugin to be linted
-against [WordPress coding standards](https://github.com/WordPress/WordPress-Coding-Standards).
+## Repository Structure
 
-After each push to any branch `PHP Standards` action will run and all the PHP code will be linted. See action output for results.
+- `omnisend-for-paid-memberships-pro/`: Distributable plugin source
+  - `class-omnisend-paidmembershipsproaddon.php`: Plugin bootstrap entrypoint
+  - `includes/`: Cron jobs, mappers, services, and validators
+  - `css/`: Admin stylesheet
+  - `readme.txt`: WordPress.org plugin readme and changelog
+- `.wordpress-org/`: WordPress.org directory assets
 
-### Linting locally
+## Development
 
-Tools needed:
+### PHP Linting
 
--   php (7.4 version is recommended because at the time of writing WordPress coding standards supports only up to 7.4 version);
--   composer (can be installed as described in https://getcomposer.org/doc/00-intro.md#installation-linux-unix-macos);
-
-After installing those tools one can run in local plugin dir (omnisend-for-contact-form-7) helper script:
-
-```shell
-./lint.sh check
-./lint.sh fix
-```
-
-or all commands manually. Following commands
+PHP code follows [WordPress Coding Standards](https://github.com/WordPress/WordPress-Coding-Standards) configured in `phpcs.xml`.
 
 ```shell
-composer update
 composer install
+./vendor/bin/phpcs -s omnisend-for-paid-memberships-pro
 ```
 
-install linting tool and standards. And then actual linting `phpcs` script can be initiated with
+To auto-fix coding standard issues:
 
 ```shell
-./vendor/squizlabs/php_codesniffer/bin/phpcs --ignore=.js --standard=WordPress omnisend-connect
+./vendor/bin/phpcbf omnisend-for-paid-memberships-pro
 ```
 
-A second `phpcbf` script can be run to automatically correct coding standard violations:
+You can also run `./lint.sh check` or `./lint.sh fix`.
 
-```shell
-./vendor/squizlabs/php_codesniffer/bin/phpcbf --ignore=.js --standard=WordPress omnisend-connect
-```
+## License
+
+GPLv3 or later. See `omnisend-for-paid-memberships-pro/readme.txt` for details.
